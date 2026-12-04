@@ -1,0 +1,398 @@
+@import url("https://fonts.googleapis.com/css2?family=Courier+Prime&display=swap");
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 35px 15px;
+  background: #e4cbb9;
+  color: #30251f;
+  font-family: "Courier Prime", monospace;
+}
+
+.poster {
+  max-width: 720px;
+  margin: auto;
+}
+
+a {
+  color: #30251f;
+}
+
+h1 {
+  margin: 0 0 22px;
+  font-size: 32px;
+  letter-spacing: 4px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+footer {
+  padding: 12px;
+  font-size: 10px;
+  text-align: center;
+}
+
+/* Filters */
+
+.filters {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.filters button {
+  margin: 3px;
+  padding: 5px 9px;
+  border: 1px solid #30251f;
+  background: transparent;
+  color: #30251f;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.filters button.active {
+  background: #30251f;
+  color: #f5e9df;
+}
+
+/* Grid */
+
+.sheet {
+  border: 2px solid #30251f;
+}
+
+.frame {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 32px 12px;
+  padding: 32px 20px 44px;
+}
+
+.pokemon-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: calc((100% - 36px) / 4); /* 36px = 3 gaps of 12px */
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.pokemon-item:nth-child(even) {
+  top: 14px; /* staggered effect */
+}
+
+.pokemon-item:hover {
+  transform: scale(1.08);
+}
+
+.pokemon-item:focus-visible {
+  outline: 2px dashed #30251f;
+  outline-offset: 5px;
+}
+
+.number {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 12px;
+}
+
+.ball-name {
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Pok√© Ball */
+
+.pokeball {
+  --ball-color: #e65d64;
+
+  position: relative;
+  width: min(130px, 100%);
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 2px solid #252321;
+  border-radius: 50%;
+  background: linear-gradient(
+    to bottom,
+    var(--ball-color) 0 46%,
+    #252321 46% 53%,
+    #f6f0e8 53%
+  );
+  box-shadow: 1px 3px 2px rgba(0, 0, 0, 0.12);
+}
+
+.ball-band {
+  position: absolute;
+  top: 46%;
+  left: 0;
+  right: 0;
+  height: 7%;
+  background: #252321;
+  z-index: 2;
+}
+
+.ball-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30%;
+  height: 30%;
+  border: 3px solid #252321;
+  border-radius: 50%;
+  background: #f7f1e9;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+}
+
+.ball-button span {
+  width: 45%;
+  height: 45%;
+  border: 2px solid #252321;
+  border-radius: 50%;
+}
+
+.ball-shine {
+  position: absolute;
+  top: 12%;
+  left: 13%;
+  width: 32%;
+  height: 13%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: rotate(-35deg);
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Patterns */
+
+.ball-decoration {
+  position: absolute;
+  inset: 0 0 53% 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Diagonal stripes */
+.variant-0 .ball-decoration {
+  background: repeating-linear-gradient(
+    125deg,
+    transparent 0 13px,
+    rgba(255, 255, 255, 0.55) 14px 18px,
+    transparent 19px 27px
+  );
+}
+
+/* Circle */
+.variant-1 .ball-decoration {
+  background: radial-gradient(
+    ellipse at 70% 30%,
+    transparent 0 17%,
+    rgba(30, 30, 30, 0.6) 18% 23%,
+    transparent 24%
+  );
+}
+
+/* Dots */
+.variant-2 .ball-decoration {
+  background: radial-gradient(circle, #f8e9c9 2px, transparent 3px);
+  background-size: 17px 17px;
+}
+
+/* Horizontal accent */
+.variant-3 .ball-decoration {
+  background: linear-gradient(
+    160deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.6) 36% 48%,
+    transparent 49%
+  );
+}
+
+/* Geometric stripe */
+.variant-4 .ball-decoration {
+  background: linear-gradient(
+    45deg,
+    transparent 35%,
+    rgba(35, 35, 35, 0.65) 36% 44%,
+    transparent 45%
+  );
+}
+
+/* Ring */
+.variant-5 .ball-decoration {
+  background: radial-gradient(
+    circle at 50% 20%,
+    transparent 0 12%,
+    rgba(35, 35, 35, 0.65) 13% 17%,
+    transparent 18%
+  );
+}
+
+/* Highlights */
+.variant-6 .ball-decoration {
+  background:
+    radial-gradient(circle at 25% 35%, white 0 4%, transparent 5%),
+    radial-gradient(
+      circle at 75% 20%,
+      rgba(255, 255, 255, 0.6) 0 8%,
+      transparent 9%
+    );
+}
+
+/* Waves */
+.variant-7 .ball-decoration {
+  background: repeating-linear-gradient(
+    170deg,
+    transparent 0 12px,
+    rgba(255, 255, 255, 0.45) 13px 17px,
+    transparent 18px 26px
+  );
+}
+
+/* Card */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(30, 22, 18, 0.75);
+  z-index: 100;
+}
+
+.pokemon-modal {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 30px 25px;
+  border: 2px solid #30251f;
+  background: #ead4c3;
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.25);
+  text-align: center;
+  animation: appear 0.2s ease-out;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.close-modal {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  border: none;
+  background: transparent;
+  color: #30251f;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.modal-number {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 12px;
+}
+
+.pokemon-image {
+  width: 260px;
+  height: 260px;
+  max-width: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.pokemon-modal h2 {
+  margin: 5px 0 10px;
+  text-transform: uppercase;
+}
+
+.type-label {
+  display: inline-block;
+  padding: 5px 15px;
+  border: 1px solid #30251f;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.modal-description {
+  margin-top: 25px;
+  font-size: 11px;
+  opacity: 0.75;
+}
+
+/* Stats */
+
+.pokemon-stats {
+  margin-top: 25px;
+  text-align: left;
+}
+
+.stat {
+  display: grid;
+  grid-template-columns: 45px 1fr 35px;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.track {
+  height: 12px;
+  overflow: hidden;
+  border: 1px solid #30251f;
+  border-radius: 6px;
+  background: #fff8f0;
+}
+
+.fill {
+  height: 100%;
+  background: #80634f;
+}
+
+/* Phone */
+
+@media (max-width: 500px) {
+  body {
+    padding: 20px 10px;
+  }
+
+  .frame {
+    padding: 24px 8px 36px;
+  }
+
+  .ball-name {
+    font-size: 10px;
+  }
+
+  .pokemon-modal {
+    padding: 25px 20px;
+  }
+}
